@@ -33,12 +33,7 @@ import TextType from './TextType';
 import { PROJECTS, SKILLS, PUBLICATIONS, ACHIEVEMENTS, CERTIFICATIONS, EDUCATION_HISTORY, EXPERIENCES } from './constants';
 import SplitText from './SplitText';
 
-const TechIconMap: Record<string, React.ReactNode> = {
-  "AI/ML & Data Science": <Cpu className="w-6 h-6" />,
-  "Programming": <Terminal className="w-6 h-6" />,
-  "Web & Database": <Globe className="w-6 h-6" />,
-  "Core Computer Science": <Database className="w-6 h-6" />
-};
+const HERO_SUMMARY = "A Data Scientist and Software Developer with hands-on experience across computer vision, industrial time-series forecasting, reinforcement learning and chatbots. I currently build data science solutions at ThoughtClan Technologies, and previously interned at IIT Madras and ISRO's U R Rao Satellite Center. I am the author of multiple peer-reviewed publications and a registered copyright, and graduated with a B.E. in Computer Science (CGPA 9.67/10). I am passionate about transforming complex data into reliable, user-centric products.";
 
 const Section: React.FC<{ id: string; title: string; children: React.ReactNode; icon?: React.ReactNode }> = ({ id, title, children, icon }) => (
   <section id={id} className="py-20 sm:py-24 px-4 sm:px-6 max-w-7xl mx-auto relative overflow-hidden">
@@ -201,16 +196,17 @@ const App: React.FC = () => {
               enableScrollTrigger={false}
             />
           </div>
+          <p className="text-sm sm:text-base font-black uppercase tracking-[0.3em] text-indigo-600 dark:text-indigo-400 animate-on-scroll">
+            Data Scientist <span className="text-slate-300 dark:text-slate-600">|</span> Software Developer
+          </p>
           {/* Description with layout preservation */}
           <div className="relative max-w-2xl animate-on-scroll">
             <p className="text-lg font-medium leading-relaxed invisible text-justify">
-              A Computer Science undergraduate fueled by the challenge of architecting intelligent systems and end-to-end software solutions. With a proven track record across government research labs, startups, and innovative tech spaces, I specialize in bridging the gap between theoretical machine learning and scalable real-world impact. I am passionate about transforming complex data into reliable, user-centric products. I value clean design, robust engineering, and continuous learning, and I thrive in environments that push the boundaries of innovation to create meaningful, lasting impact.
+              {HERO_SUMMARY}
             </p>
             <div className="absolute top-0 left-0 w-full h-full">
               <TextType
-                text={[
-                  "A Computer Science undergraduate fueled by the challenge of architecting intelligent systems and end-to-end software solutions. With a proven track record across government research labs, startups, and innovative tech spaces, I specialize in bridging the gap between theoretical machine learning and scalable real-world impact. I am passionate about transforming complex data into reliable, user-centric products. I value clean design, robust engineering, and continuous learning, and I thrive in environments that push the boundaries of innovation to create meaningful, lasting impact."
-                ]}
+                text={[HERO_SUMMARY]}
                 className="text-lg text-slate-600 dark:text-slate-400 font-medium leading-relaxed"
                 typingSpeed={10}
                 cursorCharacter="|"
@@ -354,6 +350,11 @@ const App: React.FC = () => {
               "Pandas": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pandas/pandas-original.svg",
               "NumPy": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/numpy/numpy-original.svg",
               "Streamlit": "https://streamlit.io/images/brand/streamlit-mark-color.svg",
+              "Docker": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg",
+              "Kubernetes": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kubernetes/kubernetes-original.svg",
+              "Git": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg",
+              "Azure DevOps": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azuredevops/azuredevops-original.svg",
+              "Android Development": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/android/android-original.svg",
               "Gen-AI": null,
               "Machine Learning": null,
               "Deep Learning": null,
@@ -525,7 +526,18 @@ const App: React.FC = () => {
                     <div className="flex flex-col lg:flex-row">
                       <div className="lg:w-1/2 p-6 lg:p-8">
                         <div className="relative aspect-video rounded-3xl overflow-hidden border-2 border-slate-900 dark:border-white/10">
-                          <img src={project.image} alt={project.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                          {project.image ? (
+                            <img src={project.image} alt={project.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                          ) : (
+                            <div className="w-full h-full bg-gradient-to-br from-indigo-500 via-purple-500 to-fuchsia-500 flex flex-col items-center justify-center gap-4 p-6 text-white group-hover:scale-105 transition-transform duration-500">
+                              <Cpu className="w-14 h-14 opacity-90" />
+                              <div className="flex flex-wrap justify-center gap-2">
+                                {project.tags.map(tag => (
+                                  <span key={tag} className="px-3 py-1 bg-white/20 rounded-full text-[10px] font-black uppercase tracking-widest">{tag}</span>
+                                ))}
+                              </div>
+                            </div>
+                          )}
                         </div>
                       </div>
                       <div className="lg:w-1/2 p-8 lg:p-12 flex flex-col justify-center">
@@ -567,13 +579,18 @@ const App: React.FC = () => {
                           <div className="relative aspect-video rounded-2xl overflow-hidden border-2 border-slate-900 dark:border-white/10 mb-8">
                             <img src={proj.image} alt={proj.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                           </div>
-                          <span className="text-fuchsia-600 dark:text-fuchsia-400 font-black text-xs uppercase tracking-widest mb-3 block">Website Template</span>
-                          <h3 className="text-2xl font-black text-slate-900 dark:text-white mb-6 leading-tight">{proj.title}</h3>
+                          <span className="text-fuchsia-600 dark:text-fuchsia-400 font-black text-xs uppercase tracking-widest mb-3 block">{proj.tags[0] || 'Project'}</span>
+                          <h3 className="text-2xl font-black text-slate-900 dark:text-white mb-4 leading-tight">{proj.title}</h3>
+                          <p className="text-slate-600 dark:text-slate-400 text-sm mb-6 leading-relaxed font-medium">{proj.description}</p>
                           <div className="flex justify-between items-center">
-                            <a href={proj.link || proj.github} target="_blank" className="text-slate-900 dark:text-white font-black text-xs uppercase tracking-widest underline underline-offset-8 hover:text-fuchsia-600 transition-colors">Visit</a>
-                            <a href={proj.github} target="_blank" className="text-slate-900 dark:text-white hover:text-fuchsia-600 transition-colors">
-                              <Github className="w-6 h-6" />
-                            </a>
+                            {(proj.link || proj.github) && (
+                              <a href={proj.link || proj.github} target="_blank" className="text-slate-900 dark:text-white font-black text-xs uppercase tracking-widest underline underline-offset-8 hover:text-fuchsia-600 transition-colors">Visit</a>
+                            )}
+                            {proj.github && (
+                              <a href={proj.github} target="_blank" className="text-slate-900 dark:text-white hover:text-fuchsia-600 transition-colors">
+                                <Github className="w-6 h-6" />
+                              </a>
+                            )}
                           </div>
                         </div>
                       </div>
@@ -660,7 +677,7 @@ const App: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {CERTIFICATIONS.map((cert, idx) => {
             // Transform Google Drive links for better embedding
-            const embedLink = cert.link.includes('drive.google.com')
+            const embedLink = cert.link && cert.link.includes('drive.google.com')
               ? cert.link.replace('/view', '/preview').replace('?usp=sharing', '')
               : cert.link;
 
@@ -671,12 +688,19 @@ const App: React.FC = () => {
               >
                 {/* Certificate Preview Frame */}
                 <div className="relative aspect-[4/3] mb-8 rounded-2xl overflow-hidden bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-white/10 group-hover:border-indigo-500/30 transition-all shadow-inner">
-                  <iframe
-                    src={embedLink}
-                    className="w-full h-full border-none opacity-90 group-hover:opacity-100 transition-opacity"
-                    title={cert.name}
-                    loading="lazy"
-                  />
+                  {embedLink ? (
+                    <iframe
+                      src={embedLink}
+                      className="w-full h-full border-none opacity-90 group-hover:opacity-100 transition-opacity"
+                      title={cert.name}
+                      loading="lazy"
+                    />
+                  ) : (
+                    <div className="w-full h-full flex flex-col items-center justify-center gap-3 bg-gradient-to-br from-indigo-50 to-purple-50 dark:from-indigo-500/10 dark:to-purple-500/10 text-indigo-600 dark:text-indigo-400">
+                      <Award className="w-14 h-14" />
+                      <span className="text-[10px] font-black uppercase tracking-widest">{cert.issuer}</span>
+                    </div>
+                  )}
                 </div>
 
                 <div className="relative z-10 flex flex-col flex-grow">
@@ -691,7 +715,7 @@ const App: React.FC = () => {
                     {cert.name}
                   </h3>
                   <div className="flex items-center gap-2 text-slate-500 dark:text-slate-400 font-bold text-[10px] uppercase tracking-widest mb-8">
-                    {cert.issuer}
+                    {cert.issuer}{cert.year && ` • ${cert.year}`}
                   </div>
 
                 </div>
@@ -702,131 +726,61 @@ const App: React.FC = () => {
       </Section>
 
       <Section id="research" title="Research & Publications">
-        <style>{`
-          @keyframes research-scroll {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(calc(-320px * 6 - 2rem * 6)); }
-          }
-          .research-marquee-container {
-            display: flex;
-            gap: 2rem;
-            width: max-content;
-            animation: research-scroll 40s linear infinite;
-          }
-          .research-marquee-container:hover {
-            animation-play-state: paused;
-          }
-        `}</style>
-        <div className="relative overflow-hidden py-12">
-          <div className="research-marquee-container">
-            {/* First Set */}
-            {PUBLICATIONS.map((pub, idx) => {
-              const themes = [
-                { color: 'bg-[#F97316]', text: 'text-[#F97316]', shadow: 'shadow-orange-500/20' },
-                { color: 'bg-[#EC4899]', text: 'text-[#EC4899]', shadow: 'shadow-pink-500/20' },
-                { color: 'bg-[#3B82F6]', text: 'text-[#3B82F6]', shadow: 'shadow-blue-500/20' },
-                { color: 'bg-[#10B981]', text: 'text-[#10B981]', shadow: 'shadow-emerald-500/20' },
-                { color: 'bg-[#EF4444]', text: 'text-[#EF4444]', shadow: 'shadow-red-500/20' },
-                { color: 'bg-[#8B5CF6]', text: 'text-[#8B5CF6]', shadow: 'shadow-purple-500/20' },
-              ];
-              const theme = themes[idx % themes.length];
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 py-12">
+          {PUBLICATIONS.map((pub, idx) => {
+            const themes = [
+              { color: 'bg-[#F97316]', text: 'text-[#F97316]', shadow: 'shadow-orange-500/20' },
+              { color: 'bg-[#EC4899]', text: 'text-[#EC4899]', shadow: 'shadow-pink-500/20' },
+              { color: 'bg-[#3B82F6]', text: 'text-[#3B82F6]', shadow: 'shadow-blue-500/20' },
+              { color: 'bg-[#10B981]', text: 'text-[#10B981]', shadow: 'shadow-emerald-500/20' },
+              { color: 'bg-[#EF4444]', text: 'text-[#EF4444]', shadow: 'shadow-red-500/20' },
+              { color: 'bg-[#8B5CF6]', text: 'text-[#8B5CF6]', shadow: 'shadow-purple-500/20' },
+            ];
+            const theme = themes[idx % themes.length];
 
-              return (
-                <div
-                  key={`research-1-${idx}`}
-                  className="group relative flex flex-col items-center w-[320px] shrink-0"
+            return (
+              <div
+                key={`research-${idx}`}
+                className="group relative flex flex-col items-center w-full animate-on-scroll"
+              >
+                {/* Arrow Header */}
+                <div className={`relative w-full h-32 ${theme.color} flex items-center justify-center shadow-2xl ${theme.shadow} z-20 transition-all duration-500 group-hover:scale-[1.03] rounded-t-[1.5rem]`}
+                  style={{
+                    clipPath: 'polygon(0% 0%, 100% 0%, 100% 80%, 50% 100%, 0% 80%)'
+                  }}
                 >
-                  {/* Arrow Header - Consistent for all */}
-                  <div className={`relative w-full h-32 ${theme.color} flex items-center justify-center shadow-2xl ${theme.shadow} z-20 transition-all duration-500 group-hover:scale-[1.03] active:scale-95 rounded-t-[1.5rem]`}
-                    style={{
-                      clipPath: 'polygon(0% 0%, 100% 0%, 100% 80%, 50% 100%, 0% 80%)'
-                    }}
-                  >
-                    <span className="text-5xl font-black text-white/40 absolute inset-0 flex items-center justify-center select-none pointer-events-none tracking-tighter">
-                      {pub.year}
-                    </span>
-                  </div>
+                  <span className="text-5xl font-black text-white/40 absolute inset-0 flex items-center justify-center select-none pointer-events-none tracking-tighter">
+                    {pub.year}
+                  </span>
+                </div>
 
-                  {/* Body Card - Consistent for all */}
-                  <div className="w-full bg-white dark:bg-slate-900 px-7 pb-8 pt-10 shadow-xl border border-slate-100 dark:border-white/5 transition-all duration-500 group-hover:border-indigo-500/30 rounded-b-[1.5rem] -mt-5">
-                    <h3 className={`text-base font-black ${theme.text} mb-3 uppercase tracking-tight leading-[1.1] min-h-[2.2rem] line-clamp-2`}>
-                      {pub.title}
-                    </h3>
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed font-bold line-clamp-3 mb-4">
-                      {pub.description}
-                    </p>
-                    <div className="flex items-center justify-between pt-4 border-t border-slate-50 dark:border-white/5">
-                      <div className="text-[9px] font-black text-slate-300 dark:text-slate-600 truncate max-w-[120px]">
-                        ID: {pub.doi || "N/A"}
-                      </div>
+                {/* Body Card */}
+                <div className="w-full flex-grow flex flex-col bg-white dark:bg-slate-900 px-7 pb-8 pt-10 shadow-xl border border-slate-100 dark:border-white/5 transition-all duration-500 group-hover:border-indigo-500/30 rounded-b-[1.5rem] -mt-5">
+                  <h3 className={`text-base font-black ${theme.text} mb-3 uppercase tracking-tight leading-[1.2]`}>
+                    {pub.title}
+                  </h3>
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed font-bold mb-4 flex-grow">
+                    {pub.description}
+                  </p>
+                  <div className="flex items-center justify-between gap-4 pt-4 border-t border-slate-50 dark:border-white/5">
+                    <div className="text-[9px] font-black text-slate-400 dark:text-slate-500 break-all">
+                      {pub.doi?.startsWith('10.') ? 'DOI' : 'ID'}: {pub.doi || "N/A"}
+                    </div>
+                    {pub.doi?.startsWith('10.') && (
                       <a
                         href={`https://doi.org/${pub.doi}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={`w-8 h-8 rounded-full ${theme.color} flex items-center justify-center text-white scale-75 opacity-0 group-hover:opacity-100 group-hover:scale-100 transition-all duration-300 shadow-md`}
+                        className={`w-8 h-8 shrink-0 rounded-full ${theme.color} flex items-center justify-center text-white transition-transform duration-300 group-hover:scale-110 shadow-md`}
                       >
                         <ExternalLink className="w-4 h-4" />
                       </a>
-                    </div>
+                    )}
                   </div>
                 </div>
-              );
-            })}
-
-            {/* Duplicate Set for Loop */}
-            {PUBLICATIONS.map((pub, idx) => {
-              const themes = [
-                { color: 'bg-[#F97316]', text: 'text-[#F97316]', shadow: 'shadow-orange-500/20' },
-                { color: 'bg-[#EC4899]', text: 'text-[#EC4899]', shadow: 'shadow-pink-500/20' },
-                { color: 'bg-[#3B82F6]', text: 'text-[#3B82F6]', shadow: 'shadow-blue-500/20' },
-                { color: 'bg-[#10B981]', text: 'text-[#10B981]', shadow: 'shadow-emerald-500/20' },
-                { color: 'bg-[#EF4444]', text: 'text-[#EF4444]', shadow: 'shadow-red-500/20' },
-                { color: 'bg-[#8B5CF6]', text: 'text-[#8B5CF6]', shadow: 'shadow-purple-500/20' },
-              ];
-              const theme = themes[idx % themes.length];
-
-              return (
-                <div
-                  key={`research-2-${idx}`}
-                  className="group relative flex flex-col items-center w-[320px] shrink-0"
-                >
-                  {/* Arrow Header - Consistent for all */}
-                  <div className={`relative w-full h-32 ${theme.color} flex items-center justify-center shadow-2xl ${theme.shadow} z-20 transition-all duration-500 group-hover:scale-[1.03] active:scale-95 rounded-t-[1.5rem]`}
-                    style={{
-                      clipPath: 'polygon(0% 0%, 100% 0%, 100% 80%, 50% 100%, 0% 80%)'
-                    }}
-                  >
-                    <span className="text-5xl font-black text-white/40 absolute inset-0 flex items-center justify-center select-none pointer-events-none tracking-tighter">
-                      {pub.year}
-                    </span>
-                  </div>
-
-                  {/* Body Card - Consistent for all */}
-                  <div className="w-full bg-white dark:bg-slate-900 px-7 pb-8 pt-10 shadow-xl border border-slate-100 dark:border-white/5 transition-all duration-500 group-hover:border-indigo-500/30 rounded-b-[1.5rem] -mt-5">
-                    <h3 className={`text-base font-black ${theme.text} mb-3 uppercase tracking-tight leading-[1.1] min-h-[2.2rem] line-clamp-2`}>
-                      {pub.title}
-                    </h3>
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed font-bold line-clamp-3 mb-4">
-                      {pub.description}
-                    </p>
-                    <div className="flex items-center justify-between pt-4 border-t border-slate-50 dark:border-white/5">
-                      <div className="text-[9px] font-black text-slate-300 dark:text-slate-600 truncate max-w-[120px]">
-                        ID: {pub.doi || "N/A"}
-                      </div>
-                      <a
-                        href={`https://doi.org/${pub.doi}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={`w-8 h-8 rounded-full ${theme.color} flex items-center justify-center text-white scale-75 opacity-0 group-hover:opacity-100 group-hover:scale-100 transition-all duration-300 shadow-md`}
-                      >
-                        <ExternalLink className="w-4 h-4" />
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
+              </div>
+            );
+          })}
         </div>
       </Section>
 
@@ -867,7 +821,7 @@ const App: React.FC = () => {
                   {/* Milestone Dot - Reversed Logic to match chronological path */}
                   <div className={`hidden lg:flex absolute ${idx === 1 ? '-left-20' : '-right-16'} top-1/2 -translate-y-1/2 w-14 h-14 ${theme.dot} rounded-full items-center justify-center text-white font-black text-xs shadow-2xl z-30 transition-all duration-500 group-hover:scale-125 group-hover:rotate-[360deg]`}>
                     <div className="absolute inset-0 rounded-full border-2 border-white/50 scale-90" />
-                    {year === "Present" || idx === 0 ? "NOW" : year}
+                    {year}
                   </div>
 
                   {/* sticky Note Card */}
@@ -960,7 +914,7 @@ const App: React.FC = () => {
 
           {/* Footer Text */}
           <p className="text-slate-400 dark:text-slate-600 text-[10px] font-black uppercase tracking-[0.5em]">
-            &copy; 2025 SPANDANA A P • AI/ML • DATA SCIENCE • SOFTWARE ENGINEER
+            &copy; 2026 SPANDANA A P • DATA SCIENTIST • SOFTWARE DEVELOPER
           </p>
         </div>
       </footer>

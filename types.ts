@@ -39,5 +39,6 @@ export interface Achievement {
 export interface Certification {
   name: string;
   issuer: string;
+  year?: string;
   link?: string;
 }

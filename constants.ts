@@ -3,43 +3,52 @@ import { Experience, Project, Publication, SkillCategory, Achievement, Certifica
 
 export const EXPERIENCES: Experience[] = [
   {
-    company: "Deputy Director's Office, Bangalore South, Karanata PU Board",
-    role: "Software Engineering Intern",
-    period: "July 2025 – Jan 2026",
+    company: "ThoughtClan Technologies Pvt. Ltd.",
+    role: "Software Developer (Data Science Team)",
+    period: "Aug 2026 – Present",
     location: "Bengaluru, Karnataka",
     bullets: [
-      "Developing 'INSIGHT', a robust data management and communication system for the Bangalore South Pre-University Colleges Principals’ Association.",
-      "Unified digital communication and workflow system connecting DDPU and 400+ colleges on a single secure platform.",
-      "Features include info exchange, chat interface, circular page, and infrastructure tracking."
+      "Automated Computer Vision & Data Pipeline: Engineered a semi-automated video annotation workflow integrating Segment Anything (SAM) and object detection pipelines to curate 10,000+ bounding box labels across 3,000+ CCTV frames, significantly reducing manual labeling overhead and resolving multi-object tracking occlusions.",
+      "Industrial Telemetry & Predictive Modeling: Developed predictive time-series models for bath temperature forecasting in industrial aluminum smelting, designing diagnostic pipelines to isolate sensor drift and telemetry anomalies, alongside building REST APIs for model inference."
+    ]
+  },
+  {
+    company: "Deputy Director Office, PU Board, Bangalore South",
+    role: "Project Intern (Team Leader)",
+    period: "Jul 2025 – Jan 2026",
+    location: "Bengaluru, Karnataka",
+    bullets: [
+      "Led the development of a robust, efficient Administrative Data Information System for the Deputy Director of Pre-University and all 400+ affiliated colleges on a single secure platform.",
+      "Features include info exchange, chat interface, circular page, and infrastructure page."
     ],
     link: "https://ddpusouth.co.in/"
   },
   {
-    company: "IIT Madras (CoPhe Lab)",
+    company: "Indian Institute of Technology Madras (CoPhe Lab)",
     role: "Project Intern",
-    period: "July 2024 – Dec 2024",
+    period: "Jul 2025 – Dec 2025",
     location: "Chennai, Tamil Nadu",
     bullets: [
-      "Developed a dual-policy Reinforcement Learning framework for a bio-inspired autonomous navigation agent.",
-      "Implemented novel navigation strategies inspired by dung beetles and simulated complex environments on MUJOCO."
+      "Developed a Dual-Policy Reinforcement Learning gating architecture for a bio-inspired autonomous navigation agent.",
+      "Simulated high-fidelity models in the real-time physics engine MUJOCO."
     ],
     link: "https://github.com/spandana2004/Bio-inspired-Robotics"
   },
   {
     company: "Sasken Technologies Limited",
-    role: "Intern",
-    period: "Jun 2025 – July 2025",
+    role: "Technical Intern",
+    period: "Jun 2025 – Jul 2025",
     location: "Bengaluru, Karnataka",
     bullets: [
-      "Developed TechQABot - A Tech Community QA Bot using agentic and generative AI concepts.",
-      "Trained on data from Stack Overflow and Reddit to answer Python programming queries."
+      "Developed TechQABot - A Tech Community QA Bot trained with data from multiple tech communities such as Stack Overflow and Reddit.",
+      "Efficiently answers questions related to Python programming."
     ],
     link: "https://github.com/spandana2004/TechQABot"
   },
   {
     company: "Appzera (OPC) Private Ltd.",
     role: "AI Intern",
-    period: "April 2025 – Jun 2025",
+    period: "Apr 2025 – Jun 2025",
     location: "Bengaluru, Karnataka",
     bullets: [
       "Developed a RAG-based chatbot for humanized university recommendation responses.",
@@ -52,19 +61,24 @@ export const EXPERIENCES: Experience[] = [
     period: "Jan 2025 – Mar 2025",
     location: "Bengaluru, Karnataka",
     bullets: [
-      "Researched quantum algorithms for phase estimation; developed a comparative study between classical and quantum methods.",
-      "Developed 'Shakers' Android app for real-time payload testing identification at the Vibration lab."
+      "Explored quantum algorithms for phase estimation.",
+      "Developed the 'Shakers' App to identify suitable shakers for testing payloads in the Vibration Lab, URSC, ISRO."
     ]
   }
 ];
 
 export const PROJECTS: Project[] = [
   {
-    title: "GreenLoop",
-    description: "GreenLoop is a Smart Cloud based AI powered waste reporting and management system. GreenLoop addresses the inefficiencies in waste management by utilizing advanced technologies to streamline reporting, enhance tracking, and facilitate communication between residents and waste management authorities.",
-    tags: ["Cloud", "AI", "Sustainability"],
-    link: "https://cloudproject-xw8tqqs7x6t2jnyw2ug87l.streamlit.app/",
-    image: "/projects/green_loop.png"
+    title: "NeuroCheck",
+    description: "AI-powered multi-modal screening and adaptive neuromodulation platform for epilepsy. Uses multimodal EEG, ECG, and EMG signals for automated seizure detection, with a hybrid deep learning architecture combining spatial feature extraction, channel attention, temporal sequence modeling, and ensemble learning. Includes role-based dashboards for patients and physicians with seizure forecasting, real-time monitoring, and clinical oversight.",
+    tags: ["Deep Learning", "HealthTech", "Full Stack", "Signal Processing"]
+  },
+  {
+    title: "Verbal Ability Grading System",
+    description: "Designed a tool to assess and enhance verbal communication skills using speech recognition and feedback generation. Evaluates users' skills through multiple metrics and automated feedback.",
+    tags: ["Speech AI", "NLP", "Python", "Grading System"],
+    github: "https://github.com/spandana2004/Verbal-Ability-Grading-System",
+    image: "/projects/verbal_ability.jpg"
   },
   {
     title: "Predicting Problematic Internet Usage in Youth",
@@ -74,11 +88,11 @@ export const PROJECTS: Project[] = [
     image: "/projects/problematic_internet.jpg"
   },
   {
-    title: "Verbal Ability Grading System",
-    description: "Designed an AI-driven assessment tool for evaluating verbal communication skills using speech input. Implemented modules for speech recognition, text/audio analysis, scoring, and feedback generation to provide graded performance reports.",
-    tags: ["Speech AI", "NLP", "Python", "Grading System"],
-    github: "https://github.com/spandana2004/Verbal-Ability-Grading-System",
-    image: "/projects/verbal_ability.jpg"
+    title: "GreenLoop",
+    description: "GreenLoop is a Smart Cloud based AI powered waste reporting and management system. GreenLoop addresses the inefficiencies in waste management by utilizing advanced technologies to streamline reporting, enhance tracking, and facilitate communication between residents and waste management authorities.",
+    tags: ["Cloud", "AI", "Sustainability"],
+    link: "https://cloudproject-xw8tqqs7x6t2jnyw2ug87l.streamlit.app/",
+    image: "/projects/green_loop.png"
   },
   {
     title: "Fake Video Detection (DL)",
@@ -105,27 +119,39 @@ export const PROJECTS: Project[] = [
 
 export const SKILLS: SkillCategory[] = [
   {
-    category: "AI/ML & Data Science",
-    items: ["Gen-AI", "Machine Learning", "Deep Learning", "NLP", "TensorFlow", "Keras", "Scikit-learn", "Pandas", "NumPy", "RL"]
+    category: "AI / Machine Learning",
+    items: ["Machine Learning", "Deep Learning", "Data Science", "Computer Vision", "Reinforcement Learning", "Time-Series Forecasting", "RAG", "NLP", "LLM", "TensorFlow", "Scikit-learn", "Pandas", "NumPy"]
   },
   {
     category: "Programming",
-    items: ["Python", "Java", "C"]
+    items: ["Python", "C", "Java"]
   },
   {
-    category: "Web & Database",
-    items: ["MySQL", "MongoDB", "Streamlit", "React", "Node.js"]
+    category: "Development & Data",
+    items: ["MySQL", "Android Development", "REST APIs", "MongoDB", "Streamlit", "React"]
   },
   {
-    category: "Core Computer Science",
-    items: ["Data Structures", "Algorithms", "Quantum Computing Foundations"]
+    category: "DevOps",
+    items: ["Azure DevOps", "Docker", "Kubernetes", "Git"]
   }
 ];
 
 export const PUBLICATIONS: Publication[] = [
   {
+    title: "GreenLoop: A Cloud Driven Framework for Sustainable Waste Management System",
+    description: "2026 International Conference on Intelligent and Innovative Technologies in Computing, Electrical and Electronics (IITCEE), Bangalore, India, pp. 1-6. K. V. Horadi, Spandana A. P., S. P, S. Shetty, S. Sneha.",
+    year: "2026",
+    doi: "10.1109/IITCEE67948.2026.11394387"
+  },
+  {
+    title: "A Review of AI-Powered Multimodal Monitoring and Neuromodulation Techniques for Epilepsy Management",
+    description: "2026 IEEE 1st International Conference on Intelligent Technologies for a Sustainable and Inclusive Future (ICITSIF), Indore, India, pp. 871-877. Spandana A. P., S. P, D. D J.",
+    year: "2026",
+    doi: "10.1109/ICITSIF69060.2026.11608611"
+  },
+  {
     title: "NetAware: Activity-Based Prediction of Internet Misuse",
-    description: "Registered under Indian Copyright (ROC).",
+    description: "Indian Copyright Registered.",
     year: "2025",
     doi: "SW-17842/2025"
   },
@@ -137,108 +163,120 @@ export const PUBLICATIONS: Publication[] = [
   },
   {
     title: "Identifying Patterns and Trends in Campus Placement Data Using Machine Learning",
-    description: "International Journal of Education and Management Engineering (IJEME), Vol.15, No.1, pp. 10-24.",
+    description: "International Journal of Education and Management Engineering (IJEME). Raghavendra C K, Smaran N. G., Spandana A. P., Vijay D., Vishruth M. V.",
     year: "2025",
     doi: "10.5815/ijeme.2025.01.02"
   },
   {
-    title: "Soft Alert Generation for Student Dropout Mitigation and Proactive Management by Machine Learning Algorithm",
-    description: "Presented at IITCEE - Jan 16, 2025.",
+    title: "Soft Alert Generation for Student Dropout Mitigation and Proactive Management by Machine Learning Algorithms",
+    description: "2025 International Conference on Intelligent and Innovative Technologies in Computing, Electrical and Electronics (IITCEE). S Geetha, Spandana A. P., Vijay D., Vishruth M. V.",
     year: "2025",
     doi: "10.1109/IITCEE64140.2025.10915221"
   },
   {
     title: "A Survey on the Usage of Numerous ML Models for Agriculture",
-    description: "Presented at IITCEE - Mar 20, 2024.",
+    description: "2024 International Conference on Intelligent and Innovative Technologies in Computing, Electrical and Electronics (IITCEE). Jyothi A P, Spandana A. P.",
     year: "2024",
-    doi: "10.1109/IITCEE.2024.10821"
+    doi: "10.1109/IITCEE59897.2024.10467305"
   },
   {
-    title: "Real-time Structural Health Monitoring System using IOT",
-    description: "Book: Futuristic Trends in IOT, IIP Series.",
+    title: "Real-time Structural Health Monitoring System using IoT",
+    description: "Book: Futuristic Trends in IoT, IIP Series. Spandana A. P., Sridevi Shetty, Shravya P, Ashwini A.",
     year: "2024",
-    doi: "(e-ISBN) 978-93-6252-126-2"
+    doi: "10.58532/V3BBIO9P10CH1"
   }
 ];
 
 export const ACHIEVEMENTS: Achievement[] = [
   {
-    title: "Finalist - Matrix Forum",
+    title: "Gold Medallist - Dept. Best All-Rounder",
+    org: "BNM Institute of Technology",
+    date: "2026",
+    description: "Awarded CSE department Best All-Rounder for the Batch of 2026."
+  },
+  {
+    title: "Academic Excellence - Dept. Topper",
+    org: "BNM Institute of Technology",
+    date: "2025",
+    description: "Top of the department in the 1st, 2nd and 7th semesters, with a scholarship awarded."
+  },
+  {
+    title: "Finalist - Matrix Forum University Awards",
     org: "TiE Global Summit",
     date: "2024",
-    description: "Shortlisted as a finalist for innovative problem-solving in the prestigious global summit."
+    description: "Selected among the top 15 teams for the Proactive Dropout Mitigation project."
   },
   {
     title: "Runner-up - AI Hackathon",
     org: "Pantech e Learning",
     date: "2024",
-    description: "Project titled 'Cervical Cancer Prediction' using AI models."
+    description: "AI Hackathon for the Cervical Cancer Prediction project."
   },
   {
     title: "Runner-up - IEEE Project Competition",
     org: "IEEE Bangalore Section",
     date: "2024",
-    description: "Recognized for 'Proactive Dropout Mitigation' system among 100+ competing technical projects."
-  },
-  {
-    title: "Merit Scholarship Recipient",
-    org: "BNMIT",
-    date: "2022",
-    description: "Awarded for consistent academic excellence and maintaining high academic standards."
+    description: "8th National Level IEEE Project Competition for the Proactive Dropout Mitigation project."
   }
 ];
 
 export const CERTIFICATIONS: Certification[] = [
   {
+    name: "Artificial Intelligence for Economics",
+    issuer: "NPTEL (IITK)",
+    year: "2025",
+    link: "https://drive.google.com/file/d/1rOHuKDIbH-Yc7Xl4PNM93TwOEw_BdG0H/view?usp=drive_link"
+  },
+  {
     name: "Ai Business Intelligence Analyst",
-    issuer: "NCVET, MSDE, Govt. of India",
+    issuer: "NCVET, Govt. of India",
+    year: "2025",
     link: "https://drive.google.com/file/d/1FZ3k8lEpNwukic1K6LA5Edr8UJzarXVo/view"
   },
   {
+    name: "Java Servlet Basics and JSP",
+    issuer: "Simplilearn",
+    year: "2025",
+    link: "https://drive.google.com/file/d/1UiZ_KTIQZzvWJsSHpyK-9uawPZSDcLz-/view"
+  },
+  {
+    name: "The Complete Prompt Engineering for AI Bootcamp",
+    issuer: "Udemy",
+    year: "2025",
+    link: "https://drive.google.com/file/d/1rv97DDiYwgS4aAV9168TFwz-ETd5ufEx/view?usp=sharing"
+  },
+  {
     name: "Machine Learning for Engineering and Science Applications",
-    issuer: "NPTEL (IITM)",
+    issuer: "NPTEL (IIT Madras)",
+    year: "2024",
     link: "https://drive.google.com/file/d/1Uc7sO2H7lMH5Tydj_cP4_sMuBGp154pi/view"
   },
   {
     name: "Android Application Development",
     issuer: "Great Learning",
+    year: "2023",
     link: "https://drive.google.com/file/d/1AjaELiJhEefB3_RoFa4jRTbJH01iOuML/view"
-  },
-  {
-    name: "The Complete Prompt Engineering for AI Bootcamp (2025)",
-    issuer: "Udemy",
-    link: "https://drive.google.com/file/d/1rv97DDiYwgS4aAV9168TFwz-ETd5ufEx/view?usp=sharing"
-  },
-  {
-    name: "Java Servlet Basics and JSP 101",
-    issuer: "Simplilearn",
-    link: "https://drive.google.com/file/d/1UiZ_KTIQZzvWJsSHpyK-9uawPZSDcLz-/view"
-  },
-  {
-    name: "Artificial Intelligence for Economics",
-    issuer: "NPTEL (IITK)",
-    link: "https://drive.google.com/file/d/1rOHuKDIbH-Yc7Xl4PNM93TwOEw_BdG0H/view?usp=drive_link"
   }
 ];
 
 export const EDUCATION_HISTORY = [
   {
-    school: "B N M Institute of Technology",
-    degree: "B.E in Computer Science & Engineering",
-    period: "Present",
+    school: "BNM Institute of Technology",
+    degree: "B.E. in Computer Science & Engineering",
+    period: "2022 – 2026",
     location: "Bengaluru, Karnataka",
-    details: "9.63 CGPA"
+    details: "9.67 CGPA"
   },
   {
     school: "Deeksha C F L PU College",
     degree: "Pre-University (PCMC)",
     period: "2020 – 2022",
     location: "Bengaluru, Karnataka",
-    details: "94.5%"
+    details: "94%"
   },
   {
     school: "S J R Kengeri Public School",
-    degree: "10th Board in ICSE",
+    degree: "Class X (ICSE)",
     period: "2008 – 2020",
     location: "Bengaluru, Karnataka",
     details: "95%"
